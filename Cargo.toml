@@ -46,7 +46,10 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 # are vector-only). Needed because librsvg dropped its gdk-pixbuf SVG loader.
 resvg = { version = "0.47", default-features = false }
 
+# Keep line tables in release builds so breadbug can resolve crash frames to
+# file and line. The shipped binaries are stripped after the symbols are
+# published (see ci/publish-symbols.sh), so users do not download them.
 [profile.release]
 lto = "thin"
 codegen-units = 1
-strip = "symbols"
+debug = "line-tables-only"
