@@ -255,16 +255,23 @@ pub fn make_dot_button(
 /// BAR-27 phase 1: `modules.workspaces.display`'s "which workspaces are
 /// shown" filter, applied BEFORE each style's own existing occupied/empty
 /// filtering in `main.rs::rebuild_buttons` (never instead of it): `All` is a
-/// pure no-op (every workspace passes through, deferring entirely to that
+/// pure no-op for user workspaces (deferring entirely to that
 /// existing per-style logic), so a theme that never sets `display` renders
 /// exactly as it did before this filter existed. `None` hides the whole
-/// strip; `Current` keeps only the active workspace.
+/// strip; `Current` keeps only the active workspace. Private bread-session
+/// storage workspaces are excluded in every mode.
 pub fn workspace_visible(
     id: WorkspaceId,
+    name: &str,
     active: WorkspaceId,
     display: bread_theme::shell::WorkspaceDisplay,
 ) -> bool {
     use bread_theme::shell::WorkspaceDisplay;
+    // bread-session reserves these workspaces for hidden kept windows.
+    // They are storage, not destinations in the normal workspace strip.
+    if name.starts_with("special:bread-") {
+        return false;
+    }
     match display {
         WorkspaceDisplay::None => false,
         WorkspaceDisplay::Current => id == active,
@@ -303,20 +310,33 @@ mod workspace_visible_tests {
 
     #[test]
     fn none_hides_every_workspace_including_the_active_one() {
-        assert!(!workspace_visible(1, 1, WorkspaceDisplay::None));
-        assert!(!workspace_visible(2, 1, WorkspaceDisplay::None));
+        assert!(!workspace_visible(1, "1", 1, WorkspaceDisplay::None));
+        assert!(!workspace_visible(2, "2", 1, WorkspaceDisplay::None));
     }
 
     #[test]
     fn current_shows_only_the_active_workspace() {
-        assert!(workspace_visible(1, 1, WorkspaceDisplay::Current));
-        assert!(!workspace_visible(2, 1, WorkspaceDisplay::Current));
+        assert!(workspace_visible(1, "1", 1, WorkspaceDisplay::Current));
+        assert!(!workspace_visible(2, "2", 1, WorkspaceDisplay::Current));
     }
 
     #[test]
     fn all_shows_every_workspace_deferring_to_the_callers_own_filtering() {
-        assert!(workspace_visible(1, 1, WorkspaceDisplay::All));
-        assert!(workspace_visible(2, 1, WorkspaceDisplay::All));
+        assert!(workspace_visible(1, "1", 1, WorkspaceDisplay::All));
+        assert!(workspace_visible(2, "2", 1, WorkspaceDisplay::All));
+        assert!(workspace_visible(
+            -99, "special:scratchpad", 1, WorkspaceDisplay::All
+        ));
+    }
+
+    #[test]
+    fn kept_terminal_storage_is_hidden_even_when_active_or_showing_all() {
+        let name = "special:bread-6b6b90b6-3e13-42bc-9284-52018a94e25d";
+        assert!(!workspace_visible(-98, name, 1, WorkspaceDisplay::All));
+        assert!(!workspace_visible(-98, name, -98, WorkspaceDisplay::Current));
+        assert!(workspace_visible(
+            3, "bread-project", 1, WorkspaceDisplay::All
+        ));
     }
 }
 

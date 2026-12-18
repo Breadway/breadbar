@@ -4789,7 +4789,7 @@ impl App {
             if ws.monitor != self.monitor {
                 continue;
             }
-            if !bar::workspaces::workspace_visible(ws.id, self.active_ws, display) {
+            if !bar::workspaces::workspace_visible(ws.id, &ws.name, self.active_ws, display) {
                 continue;
             }
             if display == WorkspaceDisplay::Current {
@@ -5373,6 +5373,7 @@ fn visible_ws_rows(
     workspaces
         .iter()
         .filter(|w| w.monitor == monitor && (w.windows > 0 || w.id == active))
+        .filter(|w| bar::workspaces::workspace_visible(w.id, &w.name, active, WorkspaceDisplay::All))
         .map(|w| (w.id, w.name.clone(), w.windows > 0))
         .collect()
 }
