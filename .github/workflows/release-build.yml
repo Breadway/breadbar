@@ -39,6 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
+          cp "target/release/breadbar" "dist/breadbar.unstripped"
           cp "target/release/breadbar" "dist/breadbar-x86_64"
           strip "dist/breadbar-x86_64"
           sha256sum "dist/breadbar-x86_64" | awk '{print $1}' > "dist/breadbar-x86_64.sha256"
