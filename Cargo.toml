@@ -15,7 +15,7 @@ bread-theme = { git = "https://git.breadway.dev/Breadway/bread-ecosystem", tag =
 # for talking to breadd's IPC socket, and bread-shared purely for the
 # WidgetSpec/WidgetNode wire types so we deserialize into real structs
 # instead of hand-parsing serde_json::Value. See src/widgets/.
-bread-utils = { git = "https://git.breadway.dev/Breadway/bread-ecosystem", tag = "v0.8.1-rc.2", features = ["bread-client"] }
+bread-utils = { git = "https://git.breadway.dev/Breadway/bread-ecosystem", tag = "v0.8.2", features = ["bread-client", "gtk"] }
 # bread_shared::widget wire types; match the bread-shared tag bread-utils
 # pins (v0.8.0) so only one copy of bread-shared is linked.
 bread-shared = { git = "https://git.breadway.dev/Breadway/bread", tag = "v0.8.0" }

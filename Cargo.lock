@@ -164,7 +164,7 @@ name = "bread-launcher"
 version = "0.8.1"
 source = "git+https://git.breadway.dev/Breadway/bread-ecosystem?tag=v0.8.1-rc.2#b52f0fd6faf10c0f595c70dbc3bfb64cb4114fa8"
 dependencies = [
- "bread-utils",
+ "bread-utils 0.8.1",
  "gtk4",
  "serde_json",
 ]
@@ -175,7 +175,7 @@ version = "0.8.1"
 source = "git+https://git.breadway.dev/Breadway/bread-ecosystem?tag=v0.8.1-rc.2#b52f0fd6faf10c0f595c70dbc3bfb64cb4114fa8"
 dependencies = [
  "anyhow",
- "bread-utils",
+ "bread-utils 0.8.1",
  "tracing",
 ]
 
@@ -217,6 +217,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "bread-utils"
+version = "0.8.2"
+source = "git+https://git.breadway.dev/Breadway/bread-ecosystem?tag=v0.8.2#bdde47a55d1bb279fbdd99fd2b7e34fd49dffd73"
+dependencies = [
+ "bread-shared",
+ "crossbeam-queue",
+ "dirs 5.0.1",
+ "gtk4",
+ "gtk4-layer-shell",
+ "libc",
+ "log",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "breadbar"
 version = "0.4.1"
 dependencies = [
@@ -225,7 +241,7 @@ dependencies = [
  "bread-screenshots",
  "bread-shared",
  "bread-theme",
- "bread-utils",
+ "bread-utils 0.8.2",
  "clap",
  "futures-lite",
  "gtk4",
@@ -361,6 +377,21 @@ checksum = "8498c871161e1742aaa9d52551b2d6ebdd4c3d45a3be423e3728f33b955be550"
 dependencies = [
  "cfg-if",
 ]
+
+[[package]]
+name = "crossbeam-queue"
+version = "0.3.14"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "03e8bd762f7479489c70ed6c768ddca99d7296857de437a68dcb2a94365b3fae"
+dependencies = [
+ "crossbeam-utils",
+]
+
+[[package]]
+name = "crossbeam-utils"
+version = "0.8.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
 
 [[package]]
 name = "data-url"

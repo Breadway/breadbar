@@ -49,7 +49,7 @@ pub fn spawn(sender: ComponentSender<App>) {
     // stop it before the app exits, so the handle is intentionally leaked
     // rather than threaded through App just to be dropped at shutdown.
     let live = sender.clone();
-    let client = BreadClient::connect(APP_ID);
+    let client = BreadClient::connect_without_bug_reporting(APP_ID);
     let subscription = client.subscribe("bread.widget.**", move |_event| {
         crate::resilience::guarded("widgets", || fetch_and_send(&live));
     });
@@ -66,7 +66,7 @@ pub fn spawn(sender: ComponentSender<App>) {
 }
 
 fn fetch_and_send(sender: &ComponentSender<App>) {
-    let client = BreadClient::connect(APP_ID);
+    let client = BreadClient::connect_without_bug_reporting(APP_ID);
     let Some(result) = client.request("widgets.list", serde_json::Value::Null) else {
         return;
     };
@@ -102,7 +102,7 @@ fn fetch_and_send(sender: &ComponentSender<App>) {
 /// Publish a widget click back to breadd. `action` is whatever opaque value
 /// the Lua module put in the clicked node's `on_click`.
 pub fn emit_click(widget_id: &str, action: &serde_json::Value) {
-    BreadClient::connect(APP_ID).emit(
+    BreadClient::connect_without_bug_reporting(APP_ID).emit(
         "bread.bar.widget_clicked",
         serde_json::json!({ "widget_id": widget_id, "action": action }),
     );
