@@ -96,7 +96,7 @@ impl<H> LauncherSubscriptions<H> {
 /// subscription started under a non-embedded theme is inert until the theme
 /// actually becomes embedded.
 pub fn spawn(sender: ComponentSender<App>) -> LauncherSubscriptions {
-    let client = BreadClient::connect(crate::widgets::client::APP_ID);
+    let client = BreadClient::connect_without_bug_reporting(crate::widgets::client::APP_ID);
     let mut subscriptions = LauncherSubscriptions::default();
     subscriptions.start_with(|verb| {
         let sender = sender.clone();

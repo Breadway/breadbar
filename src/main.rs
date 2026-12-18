@@ -5,6 +5,7 @@ macro_rules! asset {
 }
 
 mod bar;
+mod breadbug;
 mod launcher_command;
 mod motion;
 mod notifications;
@@ -6031,6 +6032,11 @@ fn main() {
         return;
     }
     let screenshot_req = cli.screenshot_request();
+    breadbug::enable(
+        widgets::client::APP_ID,
+        breadbug::normal_options(env!("CARGO_PKG_VERSION")),
+        "BREADBAR_TEST_PANIC_AFTER_TICKS",
+    );
 
     relm4::spawn(async {
         use tokio::signal::unix::{signal, SignalKind};
