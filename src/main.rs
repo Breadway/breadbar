@@ -78,14 +78,14 @@ macro_rules! capsule_trace {
 const DRAWER_MAX_HEIGHT_PX: i32 = 420;
 
 /// `bar.window.exclusive` resolved to a layer-shell exclusive-zone pixel
-/// value (axis 2, daylight). `Exclusive::Auto` reserves `height` plus the
-/// margin on whichever edge the bar is actually anchored to: `margin.top`
-/// for every theme through spotlight (all top-anchored), `margin.bottom`
-/// for daylight's bottom-anchored dock. Before daylight this always read
-/// `margin.top` unconditionally, which happened to be correct for every
-/// existing theme (a bottom-anchored bar had never shipped, so
-/// `margin.bottom` was always 0 and never observed) but reserved 12px too
-/// little for daylight (`height` alone, not `height + margin.bottom`):
+/// value (axis 2, bottom-anchored themes). `Exclusive::Auto` reserves
+/// `height` plus the margin on whichever edge the bar is actually
+/// anchored to: `margin.top` for a top-anchored theme, `margin.bottom`
+/// for a bottom-anchored dock. Reading `margin.top` unconditionally
+/// happened to be correct while every theme was top-anchored (so
+/// `margin.bottom` was always 0 and never observed) but reserves too
+/// little for a bottom-anchored bar (`height` alone, not
+/// `height + margin.bottom`):
 /// tiled windows would have run up under the last 12px of the floating
 /// dock. Extracted to a pure function so this is unit-testable without a
 /// live layer-shell surface.
@@ -242,8 +242,8 @@ mod exclusive_zone_tests {
 
     #[test]
     fn bottom_anchored_auto_reserves_height_plus_bottom_margin_not_top() {
-        // The daylight case: margin.top is 0 (nothing reserved there), the
-        // real floating gap is margin.bottom.
+        // The bottom-anchored case: margin.top is 0 (nothing reserved
+        // there), the real floating gap is margin.bottom.
         let s = spec(
             &["bottom", "left", "right"],
             40,
@@ -1063,9 +1063,10 @@ impl SimpleComponent for App {
             gtk4::Orientation::Horizontal
         };
         let workspace_row = gtk4::Box::new(slot_orientation, 0);
-        // `.bar-segment` (axis 3, daylight): a no-op class under every other
-        // theme (theme.rs only ever emits a `.bar-segment` CSS rule when
-        // `bar_border == "segmented"`; see its `segment_css` local):
+        // `.bar-segment` (axis 3, segmented themes): a no-op class under
+        // every other theme (theme.rs only ever emits a `.bar-segment`
+        // CSS rule when `bar_border == "segmented"`; see its
+        // `segment_css` local):
         // added unconditionally here, same as `center_area`/`stats_box`
         // below, so the Rust side never has to branch on the active theme
         // id to know which boxes are "the three segments".
@@ -5837,8 +5838,8 @@ pub(crate) fn prepare_icon(img: &gtk4::Image, px: i32) {
 // source before resvg rasterises it (`svg_texture_sized`). That tint lives
 // in the texture, entirely outside GTK CSS, so a `bread-theme reload` that
 // flips the `light` axis recolours the CSS chrome but leaves every already-
-// rendered glyph its old ink (near-white glyphs, invisible on daylight's
-// paper pills). Two pieces keep them in step:
+// rendered glyph its old ink (near-white glyphs, invisible on a light
+// theme's paper pills). Two pieces keep them in step:
 //
 //   * `BAKED_TEXTURE_CACHE` memoises `(src, px) -> Texture` so a poller
 //     calling `set_svg_icon` every couple of seconds isn't re-rasterising;
@@ -6362,7 +6363,7 @@ mod open_request_goes_to_stage_tests {
 
     #[test]
     fn overlay_launcher_themes_are_unaffected() {
-        for id in ["liquid-motion", "glass-workbench", "daylight", "loaf"] {
+        for id in ["liquid-motion", "glass-workbench"] {
             assert!(
                 !open_request_goes_to_stage(&load_named(id).unwrap()),
                 "{id}"

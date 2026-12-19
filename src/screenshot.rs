@@ -231,16 +231,16 @@ fn bar_capture_height() -> i32 {
 }
 
 /// Y-origin for the `bar`/`capsule-collapsed` capture rectangle (axis 2,
-/// daylight). Every theme through spotlight anchors top, so the bar's own
-/// pixels always start at the canvas's own top edge (`y = 0`): that's what
-/// every existing call site here hardcoded. A bottom-anchored bar's real
-/// on-screen footprint is instead the LAST `bar_capture_height()` pixels of
-/// the canvas; capturing from `y = 0` unchanged grabs the isolated
+/// bottom-anchored themes). A top-anchored bar's own pixels always start
+/// at the canvas's own top edge (`y = 0`): that's what every existing
+/// call site here hardcoded. A bottom-anchored bar's real on-screen
+/// footprint is instead the LAST `bar_capture_height()` pixels of the
+/// canvas; capturing from `y = 0` unchanged grabs the isolated
 /// compositor's empty background/gradient near the top of the output and
 /// misses the actual bar entirely (confirmed empirically while verifying
-/// this task: `bread-capture --app breadbar --view bar` under
-/// `BREAD_SHELL_THEME=daylight` returned a plain gradient with no dock in
-/// frame at all, before this fix). `canvas_height` is the capture canvas's
+/// this task: `bread-capture --app breadbar --view bar` under a
+/// bottom-anchored theme returned a plain gradient with no dock in frame
+/// at all, before this fix). `canvas_height` is the capture canvas's
 /// own height (`req.height`, i.e. `--height`/`isolate_height`), not this
 /// crate's own bar height.
 fn bar_capture_y(canvas_height: i32, bar_height: i32) -> i32 {

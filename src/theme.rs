@@ -56,7 +56,7 @@ pub fn set_shell_theme(theme: ShellTheme) {
 /// luminance-picked colour the bar's text uses, so icons stay legible on the
 /// bar whatever lightness the current palette gives the background.
 ///
-/// FIXED (axis 1, daylight): this used to be unconditionally
+/// FIXED (axis 1, light themes): this used to be unconditionally
 /// `ink_on(&load_palette().background)`. `load_palette().background` is
 /// `bread_theme::palette::FIXED_BACKGROUND` (`"#0c0c0c"`), pinned dark
 /// regardless of the loaded palette OR the active shell theme (see that constant's own
@@ -67,7 +67,7 @@ pub fn set_shell_theme(theme: ShellTheme) {
 /// built through [`crate::svg_image`] (volume, wifi, battery, hamburger,
 /// media transport, the OSD glyph) was near-white on
 /// every existing (dark) theme, which read as correct by construction:
-/// until daylight's near-white paper pills made the SAME near-white glyph
+/// until a light theme's near-white paper pills made the SAME near-white glyph
 /// nearly invisible against its own background. Confirmed empirically
 /// (isolated `bread-capture` OSD-volume screenshot, pre-fix) before this
 /// fix. Mirrors `load_css`'s own `ink` local exactly: the dark theme's
@@ -366,8 +366,8 @@ mod tests {
 
     #[test]
     fn needs_restart_false_for_the_same_theme() {
-        let a = load_named("daylight").unwrap();
-        let b = load_named("daylight").unwrap();
+        let a = load_named("liquid-motion").unwrap();
+        let b = load_named("liquid-motion").unwrap();
         assert!(!needs_restart(&a, &b));
     }
 

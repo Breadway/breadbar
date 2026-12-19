@@ -230,7 +230,7 @@ mod tests {
         harness.deliver_box_open_requested();
         assert_eq!(*harness.stage_opens.borrow(), 1);
 
-        harness.theme_changed("daylight");
+        harness.theme_changed("glass-workbench");
         harness.deliver_box_open_requested();
         assert_eq!(*harness.stage_opens.borrow(), 1);
     }

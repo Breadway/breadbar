@@ -4,8 +4,8 @@
 //! breadbar's four built-in surfaces actually use today ("breadbar-notif",
 //! "breadbar-osd", "breadbar-panel", "breadbar-dismiss": `top_right`,
 //! `bottom_right`, `bottom_centre`, `fill`), not a general anchor DSL (the
-//! plan's own anti-goal, §2). `bottom_right` was added for daylight (plan
-//! §11 phase 7, axis 2): the first bottom-anchored bar, whose satellites
+//! plan's own anti-goal, §2). `bottom_right` was added for a
+//! bottom-anchored bar (plan §11 phase 7, axis 2), whose satellites
 //! need to hug the bottom-right corner the way every top-anchored theme's
 //! already hug the top-right one. `keyboard` mode isn't part of the
 //! `[surfaces.*]` schema (`bread_theme::shell::Surface` has no such field)
@@ -66,8 +66,8 @@ pub fn apply(window: &gtk4::Window, namespace: &str) {
             window.set_margin(Edge::Right, right);
             window.set_margin(Edge::Top, top);
         }
-        // Axis 2 (daylight): every theme through spotlight anchors its bar
-        // to the TOP, so `top_right` always put breadbar-notif/
+        // Axis 2 (bottom-anchored themes): a top-anchored bar sits at
+        // the TOP, so `top_right` always put breadbar-notif/
         // breadbar-panel naturally close to the bar. A bottom-anchored bar
         // has nothing in the original three shapes that keeps its
         // satellites near it: `top_right` would land them at the opposite
@@ -94,12 +94,12 @@ pub fn apply(window: &gtk4::Window, namespace: &str) {
             }
             // offset = [top, bottom]: a fullscreen click-away scrim that
             // leaves a gap clear of the bar on whichever edge the bar
-            // actually anchors to. Every theme through spotlight anchors
-            // top, so only `offset[0]` (top) was ever meaningful before
-            // daylight; a single-value `offset` (every existing theme's
-            // manifest) still means exactly what it always did, since
-            // `offset.get(1)` falls back to 0: a bottom-anchored theme is
-            // the first to give this a real, nonzero bottom value instead.
+            // actually anchors to. A top-anchored theme anchors top, so
+            // only `offset[0]` (top) is meaningful for it; a single-value
+            // `offset` (every existing theme's manifest) still means
+            // exactly what it always did, since `offset.get(1)` falls
+            // back to 0: a bottom-anchored theme gives this a real,
+            // nonzero bottom value instead.
             let top = surf.offset.first().copied().unwrap_or(0.0) as i32;
             let bottom = surf.offset.get(1).copied().unwrap_or(0.0) as i32;
             window.set_margin(Edge::Top, top);
