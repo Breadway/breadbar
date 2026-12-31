@@ -162,4 +162,22 @@ Stats are polled every 2 seconds. Bluetooth and WiFi are sampled every 16 second
 
 ## License
 
-MIT
+The source code in this repository is licensed under the MIT License; see
+[LICENSE](LICENSE).
+
+The `hyprland` crate linked into breadbar binaries is licensed under
+GPL-3.0-or-later. As a result, the compiled breadbar binaries are distributed
+under the GNU General Public License, version 3 or later (GPL-3.0-or-later).
+The full licence text is in [GPL-3.0-or-later.txt](GPL-3.0-or-later.txt) and is
+shipped with release binaries. The MIT licence remains the licence of the
+source code.
+
+Replacing the `hyprland` crate to restore an MIT-only binary would mean
+reimplementing the workspace query and Hyprland event stream used by
+`src/bar/workspaces.rs` and `src/main.rs` directly on Hyprland's `hyprctl -j`
+JSON and event socket (`.socket2.sock`) without the crate. That is a
+self-contained change of a few hundred lines plus tests; it is the only GPL
+dependency in the dependency graph.
+
+Third-party components and their licences are listed in
+[THIRD_PARTY.md](THIRD_PARTY.md).
