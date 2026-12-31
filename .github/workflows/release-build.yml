@@ -35,6 +35,9 @@ jobs:
           fi
           bash ci/build.sh cargo build --release --locked --target-dir target
 
+      - name: generate third-party notices
+        run: bash ci/build.sh cargo about generate --locked --config about.toml --output-file THIRD_PARTY_NOTICES.txt about.hbs
+
       - name: stage artifacts
         run: |
           set -euo pipefail
@@ -45,6 +48,8 @@ jobs:
           sha256sum "dist/breadbar-x86_64" | awk '{print $1}' > "dist/breadbar-x86_64.sha256"
           cp "LICENSE" dist/
           cp "bakery.toml" dist/
+          cp "GPL-3.0-or-later.txt" dist/
+          cp "THIRD_PARTY_NOTICES.txt" dist/
 
       - uses: actions/upload-artifact@v4
         with:
@@ -72,3 +77,9 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" \
             --title "breadbar ${GITHUB_REF_NAME}" --generate-notes 2>/dev/null || true
           gh release upload "${GITHUB_REF_NAME}" dist/* --clobber
+          body="$(gh release view "${GITHUB_REF_NAME}" --json body -q .body)"
+          if ! printf '%s' "$body" | grep -q 'GPL-3.0-or-later'; then
+            printf '%s\n\n%s\n' "$body" \
+              "The compiled breadbar binaries are licensed under GPL-3.0-or-later because breadbar links the hyprland crate. The source code is MIT. See README.md and GPL-3.0-or-later.txt." \
+              | gh release edit "${GITHUB_REF_NAME}" --notes-file -
+          fi
